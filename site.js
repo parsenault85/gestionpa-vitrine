@@ -2,6 +2,13 @@
 {
   const RESERVER = 'https://reservation.gestionpa.ca/';
   const CONF = 'https://confidentialite.gestionpa.ca/';
+  // Pages Facebook et comptes Instagram, un par chalet
+  const RESEAUX = [
+    ['Le21 - Kozy', 'Kozy', 'https://www.facebook.com/profile.php?id=61551202591356', 'https://www.instagram.com/le21.kozy/'],
+    ['Le4191 - Chevreuil', 'Chevreuil', 'https://www.facebook.com/profile.php?id=100047843510935', 'https://www.instagram.com/le4191.chevreuil/']
+  ];
+  const ICONE_FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg>';
+  const ICONE_IG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>';
   const en = document.documentElement.lang.startsWith('en');
   // Pages correspondantes : français (racine) et anglais (/en/)
   const paires = [
@@ -26,6 +33,7 @@
     chalets: 'Our cottages', region: 'Things to do in the area',
     info: 'Information', faq: 'Frequently asked questions', blogue: 'Blog', citq: 'CITQ registration', politique: 'Privacy policy (in French)',
     joindre: 'Contact us', toutes: 'All the ways to reach us',
+    suivre: 'Follow us', fb: c => `${c} on Facebook`, ig: c => `${c} on Instagram`,
     bas: `© 2026 Les Chalets Gestion PA · CITQ reg. 312100 (Le21 - Kozy) and 300514 (Le4191 - Chevreuil) · Your information is used only to manage your stay: <a href="${CONF}">privacy policy</a> (in French).`
   } : {
     menu: [['index.html', 'Accueil'], ['chalets.html', 'Nos chalets'], ['activites.html', 'Les activités'], ['faq.html', 'FAQ'], ['blogue.html', 'Blogue'], ['nous-joindre.html', 'Nous joindre'], ['citq.html', 'CITQ']],
@@ -34,6 +42,7 @@
     chalets: 'Nos chalets', region: 'À faire dans la région',
     info: 'Information', faq: 'Questions fréquentes', blogue: 'Blogue', citq: 'Enregistrement CITQ', politique: 'Politique de confidentialité',
     joindre: 'Nous joindre', toutes: 'Toutes les façons de nous joindre',
+    suivre: 'Suivez-nous', fb: c => `Facebook du ${c}`, ig: c => `Instagram du ${c}`,
     bas: `© 2026 Les Chalets Gestion PA · Enr. CITQ 312100 (Le21 - Kozy) et 300514 (Le4191 - Chevreuil) · Vos renseignements servent seulement à gérer votre séjour : <a href="${CONF}">politique de confidentialité</a>.`
   };
   const lien = h => b + sans(h);
@@ -45,7 +54,8 @@
     <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav">${liens}<a class="btn" href="${RESERVER}">${T.reserver}</a></nav></div></header>`);
   document.body.insertAdjacentHTML('beforeend', `<footer><div class="wrap">
-    <div><h4>Les Chalets Gestion PA</h4><p>${T.intro}</p><a class="btn" href="${RESERVER}">${T.direct}</a></div>
+    <div><h4>Les Chalets Gestion PA</h4><p>${T.intro}</p><a class="btn" href="${RESERVER}">${T.direct}</a>
+      <div class="social"><h4>${T.suivre}</h4>${RESEAUX.map(([nom, court, fb, ig]) => `<p><span>${nom}</span><a href="${fb}" aria-label="${T.fb(court)}" title="${T.fb(court)}">${ICONE_FB}</a><a href="${ig}" aria-label="${T.ig(court)}" title="${T.ig(court)}">${ICONE_IG}</a></p>`).join('')}</div></div>
     <div><h4>${T.chalets}</h4><ul><li><a href="${p[1]}#kozy">Le21 - Kozy, Saint-Côme</a></li><li><a href="${p[1]}#chevreuil">Le4191 - Chevreuil, Chertsey</a></li><li><a href="${p[2]}">${T.region}</a></li></ul></div>
     <div><h4>${T.info}</h4><ul><li><a href="${p[3]}">${T.faq}</a></li><li><a href="${p[4]}">${T.blogue}</a></li><li><a href="${p[6]}">${T.citq}</a></li><li><a href="${CONF}">${T.politique}</a></li><li><a href="${autre}" lang="${T.code}">${T.langue}</a></li></ul></div>
     <div><h4>${T.joindre}</h4><ul><li><a href="tel:+15143168985">514 316-8985</a></li><li><a href="mailto:reservation@gestionpa.ca">reservation@gestionpa.ca</a></li><li><a href="${p[5]}">${T.toutes}</a></li></ul></div>

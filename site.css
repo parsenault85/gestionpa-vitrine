@@ -100,3 +100,9 @@ footer .bas{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 nav a.langue{border:1px solid var(--marine);border-radius:4px;padding:6px 10px;font-size:14px}
 nav a.langue:hover{background:var(--marine);color:#fff;border-bottom-color:var(--marine)}
+footer .social{margin-top:22px}
+footer .social p{display:flex;align-items:center;gap:10px;margin:8px 0}
+footer .social span{flex:1;max-width:160px}
+footer .social a{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.35);border-radius:50%}
+footer .social a:hover{background:var(--or);border-color:var(--or);color:#071833;text-decoration:none}
+footer .social svg{width:17px;height:17px}
