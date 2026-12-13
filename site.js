@@ -1,6 +1,6 @@
 // En-tête et pied de page communs à toutes les pages de la vitrine, en français et en anglais.
 {
-  const RESERVER = 'https://www.gestionpa.ca/';
+  const RESERVER = 'https://reservation.gestionpa.ca/';
   const CONF = 'https://confidentialite.gestionpa.ca/';
   const en = document.documentElement.lang.startsWith('en');
   // Pages correspondantes : français (racine) et anglais (/en/)
