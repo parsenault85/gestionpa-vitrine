@@ -106,3 +106,21 @@ footer .social span{flex:1;max-width:160px}
 footer .social a{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.35);border-radius:50%}
 footer .social a:hover{background:var(--or);border-color:var(--or);color:#071833;text-decoration:none}
 footer .social svg{width:17px;height:17px}
+
+/* Carrousel de la bannière d'accueil */
+.banniere .diapos{position:absolute;inset:0;z-index:0;overflow:hidden}
+.banniere::before{z-index:1}
+.banniere .wrap{z-index:2}
+.diapo{position:absolute;inset:0;background:#0A2245 center/cover no-repeat;opacity:0;transition:opacity 1.2s ease}
+.diapo.active{opacity:1}
+.diapo span{position:absolute;right:20px;top:20px;background:rgba(10,34,69,.72);color:#fff;font-size:13px;padding:5px 10px;border-radius:3px}
+.diapos-nav{position:absolute;z-index:3;right:20px;bottom:20px;display:flex;align-items:center;gap:8px}
+.diapos-nav button{background:rgba(10,34,69,.6);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:50%;width:40px;height:40px;font-size:18px;line-height:1;cursor:pointer}
+.diapos-nav button:hover,.diapos-nav button:focus-visible{background:var(--or);color:var(--marine);border-color:var(--or)}
+.diapos-nav .points{display:flex;gap:2px}
+.diapos-nav .points button{width:24px;height:24px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center}
+.diapos-nav .points button::after{content:"";width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55)}
+.diapos-nav .points button[aria-current="true"]::after{background:var(--or)}
+.diapos-nav .points button:hover{background:none}
+@media (max-width:700px){.diapos-nav{right:12px;bottom:12px}.diapos-nav .points{display:none}.diapo span{right:12px;top:12px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.diapo{transition:none}}
