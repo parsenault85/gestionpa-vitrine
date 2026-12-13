@@ -1,7 +1,7 @@
 // En-tête et pied de page communs à toutes les pages de la vitrine, en français et en anglais.
 {
   const RESERVER = 'https://reservation.gestionpa.ca/';
-  const CONF = 'https://confidentialite.gestionpa.ca/';
+  const CONF = 'https://gestionpa.ca/confidentialite';
   // Pages Facebook et comptes Instagram, un par chalet
   const RESEAUX = [
     ['Le21 - Kozy', 'Kozy', 'https://www.facebook.com/profile.php?id=61551202591356', 'https://www.instagram.com/le21.kozy/'],
@@ -56,7 +56,7 @@
   document.body.insertAdjacentHTML('beforeend', `<footer><div class="wrap">
     <div><h4>Les Chalets Gestion PA</h4><p>${T.intro}</p><a class="btn" href="${RESERVER}">${T.direct}</a>
       <div class="social"><h4>${T.suivre}</h4>${RESEAUX.map(([nom, court, fb, ig]) => `<p><span>${nom}</span><a href="${fb}" aria-label="${T.fb(court)}" title="${T.fb(court)}">${ICONE_FB}</a><a href="${ig}" aria-label="${T.ig(court)}" title="${T.ig(court)}">${ICONE_IG}</a></p>`).join('')}</div></div>
-    <div><h4>${T.chalets}</h4><ul><li><a href="${p[1]}#kozy">Le21 - Kozy, Saint-Côme</a></li><li><a href="${p[1]}#chevreuil">Le4191 - Chevreuil, Chertsey</a></li><li><a href="${p[2]}">${T.region}</a></li></ul></div>
+    <div><h4>${T.chalets}</h4><ul><li><a href="https://reservation.gestionpa.ca/listing/123659">Le21 - Kozy, Saint-Côme</a></li><li><a href="https://reservation.gestionpa.ca/listing/123660">Le4191 - Chevreuil, Chertsey</a></li><li><a href="${p[2]}">${T.region}</a></li></ul></div>
     <div><h4>${T.info}</h4><ul><li><a href="${p[3]}">${T.faq}</a></li><li><a href="${p[4]}">${T.blogue}</a></li><li><a href="${p[6]}">${T.citq}</a></li><li><a href="${CONF}">${T.politique}</a></li><li><a href="${autre}" lang="${T.code}">${T.langue}</a></li></ul></div>
     <div><h4>${T.joindre}</h4><ul><li><a href="tel:+15143168985">514 316-8985</a></li><li><a href="mailto:reservation@gestionpa.ca">reservation@gestionpa.ca</a></li><li><a href="${p[5]}">${T.toutes}</a></li></ul></div>
     <p class="bas">${T.bas}</p>
