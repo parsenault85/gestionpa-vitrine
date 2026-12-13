@@ -48,7 +48,7 @@
   const lien = h => b + sans(h);
   const p = T.menu.map(m => lien(m[0]));
   const liens = T.menu.map(([h, t]) => `<a href="${lien(h)}"${h === ici ? ' aria-current="page"' : ''}>${t}</a>`).join('')
-    + `<a href="${CONF}">${T.conf}</a><a class="langue" href="${autre}" lang="${T.code}" hreflang="${T.code}">${T.langue}</a>`;
+    + `<a href="${CONF}"${ici === 'confidentialite.html' ? ' aria-current="page"' : ''}>${T.conf}</a><a class="langue" href="${autre}" lang="${T.code}" hreflang="${T.code}">${T.langue}</a>`;
   document.body.insertAdjacentHTML('afterbegin', `<header><div class="wrap">
     <a class="logo" href="${b}"><img src="/img/gestion-pa-horizontal.png" alt="Les Chalets Gestion PA"></a>
     <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>

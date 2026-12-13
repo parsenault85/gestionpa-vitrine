@@ -124,3 +124,8 @@ footer .social svg{width:17px;height:17px}
 .diapos-nav .points button:hover{background:none}
 @media (max-width:700px){.diapos-nav{right:12px;bottom:12px}.diapos-nav .points{display:none}.diapo span{right:12px;top:12px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.diapo{transition:none}}
+
+/* Politique de confidentialité */
+.politique h2{font-size:24px;margin:34px 0 8px}
+.politique ol{padding-left:22px}
+.politique li{margin-bottom:6px}
