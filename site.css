@@ -1,0 +1,100 @@
+/* Vitrine Les Chalets Gestion PA — maquette du 13 décembre 2026 (#34). Marine et or de la marque. */
+:root{color-scheme:light;--marine:#0A2245;--or:#DF9F36;--lac:#166FA9;--foret:#214231;--fond:#FBFAF7;--carte:#fff;--texte:#1F2A33;--doux:#5B6770;--ligne:#E6E1D6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+a{color:var(--lac);text-underline-offset:3px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--marine);font-weight:400;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:22px}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* En-tête */
+header{background:var(--carte);border-bottom:1px solid var(--ligne);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:76px}
+header .logo img{height:46px;width:auto}
+nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+nav a{color:var(--marine);text-decoration:none;font-size:15px;padding:10px 2px;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-bottom-color:var(--or)}
+nav a.btn{border:0}
+.btn{display:inline-block;background:var(--or);color:var(--marine);font-weight:600;text-decoration:none;padding:12px 22px;border-radius:4px;font-size:15px}
+.btn:hover{filter:brightness(1.07)}
+.btn.clair{background:transparent;color:#fff;border:1.5px solid #fff}
+#menu{display:none;margin-left:auto;background:none;border:1px solid var(--marine);color:var(--marine);font:inherit;font-size:15px;padding:8px 14px;border-radius:4px;min-height:44px}
+@media(max-width:900px){#menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:76px;background:var(--carte);flex-direction:column;align-items:stretch;padding:8px 20px 18px;border-bottom:1px solid var(--ligne);gap:0}nav.ouvert{display:flex}nav a{padding:12px 0}nav a.btn{text-align:center;margin-top:8px}}
+
+/* Bannière */
+.banniere{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;color:#fff;background:#0A2245 center/cover no-repeat}
+.banniere::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,34,69,.05) 30%,rgba(10,34,69,.78))}
+.banniere .wrap{position:relative;padding-top:120px;padding-bottom:56px;width:100%}
+.banniere h1{color:#fff;max-width:16em}
+.banniere p{font-size:19px;max-width:36em;margin:0 0 24px}
+.petite{min-height:300px}
+
+/* Bandes */
+section{padding:72px 0}
+section.blanc{background:var(--carte)}
+section.marine{background:var(--marine);color:#fff}
+section.marine h2,section.marine h3{color:#fff}
+.intro{max-width:46em;font-size:18px;color:var(--doux)}
+.confiance{background:var(--marine);color:#fff;padding:18px 0;font-size:15px}
+.confiance .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center}
+.confiance b{color:var(--or);font-weight:600}
+
+/* Cartes de chalets */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.chalet{background:var(--carte);border:1px solid var(--ligne);display:flex;flex-direction:column}
+.chalet img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.chalet div{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.chalet .lieu{color:var(--doux);font-size:15px}
+.chalet ul{margin:4px 0 8px;padding-left:20px}
+.chalet .btn{align-self:flex-start;margin-top:auto}
+.kozy{--acc:var(--lac)}.chev{--acc:var(--foret)}
+.chalet h3{color:var(--acc)}
+
+/* Grille de liens/raccourcis */
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:28px}
+.tuile{display:block;background:var(--carte);border:1px solid var(--ligne);padding:22px;text-decoration:none;color:var(--texte)}
+.tuile:hover{border-color:var(--or)}
+.tuile b{display:block;font-family:Georgia,serif;font-weight:400;color:var(--marine);font-size:21px;margin-bottom:4px}
+.tuile span{color:var(--doux);font-size:15px}
+
+/* Listes d'activités */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 48px}
+.liste{list-style:none;margin:0;padding:0}
+.liste li{padding:12px 0;border-bottom:1px solid var(--ligne)}
+.liste li b{display:block;color:var(--marine)}
+.liste li span{color:var(--doux);font-size:15px}
+.photo-cote{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.photo-cote img{aspect-ratio:4/3;object-fit:cover;width:100%}
+@media(max-width:800px){.photo-cote{grid-template-columns:1fr}}
+
+/* FAQ */
+details{background:var(--carte);border:1px solid var(--ligne);margin-bottom:10px}
+summary{cursor:pointer;padding:16px 20px;font-weight:600;color:var(--marine);min-height:44px}
+details p,details ul{margin:0;padding:0 20px 18px}
+details ul{padding-left:40px}
+
+/* Blogue */
+.billets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.billet{background:var(--carte);border:1px solid var(--ligne)}
+.billet img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.billet div{padding:20px 22px}
+.billet small{color:var(--doux)}
+.note{font-size:14px;color:var(--doux);font-style:italic}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.contact div{background:var(--carte);border:1px solid var(--ligne);padding:24px}
+.contact b{display:block;font-size:22px;color:var(--marine);font-family:Georgia,serif;font-weight:400}
+
+/* Pied de page */
+footer{background:#071833;color:#d9dee6;padding:48px 0 28px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
+footer h4{color:var(--or);font-weight:600;margin:0 0 10px;font-size:15px}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{padding:3px 0}
+footer .bas{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;color:#aab3c0;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
