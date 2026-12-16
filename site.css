@@ -138,3 +138,11 @@ footer .social svg{width:17px;height:17px}
 .banniere.petite p{margin:10px 0 0;font-size:18px;max-width:40em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .banniere p a{color:#fff;text-decoration:underline}
 @media (max-width:700px){.banniere.petite{min-height:200px}.banniere.petite .wrap{padding-top:72px;padding-bottom:24px}.banniere.petite p{font-size:16px}}
+
+/* Preuves de confiance : notes, capacité, CITQ, réservation directe (recommandations du 15 décembre 2026) */
+.banniere .notes{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:18px 0 0;font-size:15px}
+.banniere .notes span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-weight:600}
+.banniere .notes small{flex-basis:100%;opacity:.85;font-size:13px}
+.preuves{margin:4px 0 10px;font-size:15px;font-weight:600;color:var(--marine,#1f3b5c)}
+.direct{margin:14px 0;font-size:15px;color:var(--doux);border-left:3px solid var(--or);padding-left:10px}
+@media (max-width:700px){.banniere .notes{font-size:14px}.banniere .notes span{padding:3px 10px}}
