@@ -146,3 +146,8 @@ footer .social svg{width:17px;height:17px}
 .preuves{margin:4px 0 10px;font-size:15px;font-weight:600;color:var(--marine,#1f3b5c)}
 .direct{margin:14px 0;font-size:15px;color:var(--doux);border-left:3px solid var(--or);padding-left:10px}
 @media (max-width:700px){.banniere .notes{font-size:14px}.banniere .notes span{padding:3px 10px}}
+
+/* Bouton Réserver toujours visible sur téléphone et tablette (le menu est replié sous 900 px) */
+.reserver-mobile{display:none}
+@media(max-width:900px){.reserver-mobile{display:inline-flex;margin-left:auto;padding:8px 14px;min-height:44px;font-size:15px}.reserver-mobile+#menu{margin-left:10px}}
+@media(max-width:440px){header .wrap{gap:10px}header .logo img{height:34px}.reserver-mobile{padding:8px 10px;font-size:14px}#menu{padding:8px 10px;font-size:14px}}
