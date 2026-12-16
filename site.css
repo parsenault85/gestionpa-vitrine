@@ -129,3 +129,12 @@ footer .social svg{width:17px;height:17px}
 .politique h2{font-size:24px;margin:34px 0 8px}
 .politique ol{padding-left:22px}
 .politique li{margin-bottom:6px}
+
+/* Gabarit commun des bandeaux de page (accueil exclu) : même hauteur, même place du titre et du sous-titre, contraste renforcé */
+.banniere.petite{min-height:clamp(220px,34vh,320px);background-position:center 55%}
+.banniere.petite::before{background:linear-gradient(180deg,rgba(10,34,69,.25) 0%,rgba(10,34,69,.82) 100%)}
+.banniere.petite .wrap{padding-top:96px;padding-bottom:36px}
+.banniere.petite h1{margin:0;font-size:clamp(32px,5vw,48px);text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.banniere.petite p{margin:10px 0 0;font-size:18px;max-width:40em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.banniere p a{color:#fff;text-decoration:underline}
+@media (max-width:700px){.banniere.petite{min-height:200px}.banniere.petite .wrap{padding-top:72px;padding-bottom:24px}.banniere.petite p{font-size:16px}}
