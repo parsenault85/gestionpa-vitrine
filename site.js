@@ -51,6 +51,7 @@
     + `<a class="langue" href="${autre}" lang="${T.code}" hreflang="${T.code}">${T.langue}</a>`;
   document.body.insertAdjacentHTML('afterbegin', `<header><div class="wrap">
     <a class="logo" href="${b}"><img src="/img/gestion-pa-horizontal.png" alt="Les Chalets Gestion PA"></a>
+    <a class="btn reserver-mobile" href="${RESERVER}">${T.reserver}</a>
     <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav">${liens}<a class="btn" href="${RESERVER}">${T.reserver}</a></nav></div></header>`);
   document.body.insertAdjacentHTML('beforeend', `<footer><div class="wrap">
