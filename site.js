@@ -28,7 +28,7 @@
   const b = en ? '/en/' : '/';
   const T = en ? {
     menu: [['index.html', 'Home'], ['cottages.html', 'Our cottages'], ['activities.html', 'Things to do'], ['faq.html', 'FAQ'], ['blog.html', 'Blog'], ['contact.html', 'Contact us'], ['citq.html', 'CITQ']],
-    conf: 'Privacy', reserver: 'Book', langue: 'Français', code: 'fr',
+    reserver: 'Book', langue: 'Français', code: 'fr',
     intro: 'Two cottages in Lanaudière run by a local host, Superhost on Airbnb.', direct: 'Book direct',
     chalets: 'Our cottages', region: 'Things to do in the area',
     info: 'Information', faq: 'Frequently asked questions', blogue: 'Blog', citq: 'CITQ registration', politique: 'Privacy policy (in French)',
@@ -37,7 +37,7 @@
     bas: `© 2026 Les Chalets Gestion PA · CITQ reg. 312100 (Le21 - Kozy) and 300514 (Le4191 - Chevreuil) · Your information is used only to manage your stay: <a href="${CONF}">privacy policy</a> (in French).`
   } : {
     menu: [['index.html', 'Accueil'], ['chalets.html', 'Nos chalets'], ['activites.html', 'Les activités'], ['faq.html', 'FAQ'], ['blogue.html', 'Blogue'], ['nous-joindre.html', 'Nous joindre'], ['citq.html', 'CITQ']],
-    conf: 'Confidentialité', reserver: 'Réserver', langue: 'English', code: 'en',
+    reserver: 'Réserver', langue: 'English', code: 'en',
     intro: "Deux chalets de Lanaudière tenus par un hôte d'ici, Superhôte sur Airbnb.", direct: 'Réserver en direct',
     chalets: 'Nos chalets', region: 'À faire dans la région',
     info: 'Information', faq: 'Questions fréquentes', blogue: 'Blogue', citq: 'Enregistrement CITQ', politique: 'Politique de confidentialité',
