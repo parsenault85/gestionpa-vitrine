@@ -151,3 +151,28 @@ footer .social svg{width:17px;height:17px}
 .reserver-mobile{display:none}
 @media(max-width:900px){.reserver-mobile{display:inline-flex;margin-left:auto;padding:8px 14px;min-height:44px;font-size:15px}.reserver-mobile+#menu{margin-left:10px}}
 @media(max-width:440px){header .wrap{gap:10px}header .logo img{height:34px}.reserver-mobile{padding:8px 10px;font-size:14px}#menu{padding:8px 10px;font-size:14px}}
+/* Fiches des chalets */
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:18px 0 24px}
+.galerie img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.retour{margin-top:18px;font-size:15px}
+.lien-fiche{display:inline-block;margin-left:14px;font-weight:600;color:var(--marine)}
+@media(max-width:440px){.lien-fiche{display:block;margin:12px 0 0}}
+/* Bloc « À faire ce mois-ci » (fiches) */
+.ce-mois{background:var(--marine,#0A2245);color:#fff;padding:18px 0}
+.ce-mois h2{color:var(--or,#DF9F36);font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;font-family:inherit}
+.ce-mois a{color:#fff}
+.ce-mois-repli{margin:0}
+.ce-mois.pret .ce-mois-repli{display:none}
+.ce-mois-liste{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ce-mois-item{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;line-height:1.45}
+.ce-mois-item b{font-size:17px}
+.ce-mois-quand{color:var(--or,#DF9F36);font-weight:600}
+.ce-mois-item span{color:#d9dee6}
+.ce-mois.bandeau .ce-mois-liste{display:grid}
+.ce-mois.bandeau .ce-mois-item{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
+.ce-mois.bandeau .ce-mois-item.actif{opacity:1;visibility:visible;transition:opacity .8s ease}
+.ce-mois-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.ce-mois-nav button{font:inherit;font-size:14px;min-height:40px;min-width:40px;padding:6px 12px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);cursor:pointer}
+.ce-mois-nav button:hover,.ce-mois-nav button:focus-visible{background:rgba(255,255,255,.12)}
+.ce-mois-compteur{font-size:14px;color:#d9dee6;min-width:56px;text-align:center}
+@media (prefers-reduced-motion:reduce){.ce-mois.bandeau .ce-mois-item{transition:none}}

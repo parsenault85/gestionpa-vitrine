@@ -14,6 +14,8 @@
   const paires = [
     ['index.html', 'index.html'],
     ['chalets.html', 'cottages.html'],
+    ['chalet-kozy.html', 'cottage-kozy.html'],
+    ['chalet-chevreuil.html', 'cottage-chevreuil.html'],
     ['activites.html', 'activities.html'],
     ['faq.html', 'faq.html'],
     ['blogue.html', 'blog.html'],

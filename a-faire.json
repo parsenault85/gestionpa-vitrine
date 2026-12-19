@@ -1,0 +1,79 @@
+{
+  "_mode_emploi": "Seul fichier à modifier chaque mois. 2 à 4 activités par chalet. chalet : \"kozy\", \"chevreuil\" ou les deux [\"kozy\",\"chevreuil\"]. Dates AAAA-MM-JJ. Une activité disparaît seule le lendemain de « expire ». N'écrire que ce que la source officielle dit (pas de date, d'horaire ni de gratuité déduits).",
+  "activites": [
+    {
+      "chalet": "chevreuil",
+      "fr": {
+        "titre": "Ski Montcalm : horaire des Fêtes",
+        "periode": "Tous les jours du 18 décembre 2026 au 4 janvier 2027",
+        "lieu": "3294, rue Park, Rawdon",
+        "detail": "Horaire réduit le 25 décembre et le 1er janvier : voir le site"
+      },
+      "en": {
+        "titre": "Ski Montcalm: holiday schedule",
+        "periode": "Daily, December 18, 2026 to January 4, 2027",
+        "lieu": "3294 rue Park, Rawdon",
+        "detail": "Shorter hours on December 25 and January 1: see the website"
+      },
+      "lien": "https://www.skimontcalm.com/horaires",
+      "expire": "2027-01-04",
+      "verifie_le": "2026-12-19",
+      "source_citation": "skimontcalm.com/horaires : « ouverte tous les jours, du vendredi 18 décembre au lundi 4 janvier » ; « 25 décembre 2026 » ; « 1er janvier 2027 »"
+    },
+    {
+      "chalet": "chevreuil",
+      "fr": {
+        "titre": "Le Grand Frisson de Rawdon",
+        "periode": "Samedi 23 janvier 2027, de 11 h à 19 h",
+        "lieu": "Plage municipale, Rawdon",
+        "detail": "Ateliers et spectacles familiaux gratuits selon la Municipalité"
+      },
+      "en": {
+        "titre": "Le Grand Frisson winter festival, Rawdon",
+        "periode": "Saturday, January 23, 2027, 11 a.m. to 7 p.m.",
+        "lieu": "Municipal beach, Rawdon",
+        "detail": "Free workshops and family shows according to the Municipality"
+      },
+      "lien": "https://rawdon.ca/fr/loisirs-et-culture/activites-et-culture/le-grand-frisson",
+      "expire": "2027-01-23",
+      "verifie_le": "2026-12-19",
+      "source_citation": "rawdon.ca/.../le-grand-frisson : « samedi 23 janvier 2027, de 11 h à 19 h » ; « … ateliers et spectacles familiaux sont au nombre des activités offertes gratuitement ». Glissade volontairement omise : la page État des sites indique « Glissades à la plage municipale : Fermé pour la saison 2027 » (pages officielles contradictoires)."
+    },
+    {
+      "chalet": "kozy",
+      "fr": {
+        "titre": "Coupe du monde de ski acrobatique de bosses",
+        "periode": "15 et 16 janvier 2027",
+        "lieu": "Val Saint-Côme, Saint-Côme",
+        "detail": "Entrée gratuite selon la Municipalité de Saint-Côme"
+      },
+      "en": {
+        "titre": "Freestyle Ski World Cup (moguls)",
+        "periode": "January 15–16, 2027",
+        "lieu": "Val Saint-Côme, Saint-Côme",
+        "detail": "Free admission according to the Municipality of Saint-Côme"
+      },
+      "lien": "https://www.valsaintcome.com/evenements/coupe-du-monde-de-ski-acrobatique-de-bosses",
+      "expire": "2027-01-16",
+      "verifie_le": "2026-12-19",
+      "source_citation": "valsaintcome.com : « 15 et 16 janvier 2027 » ; stcomelanaudiere.ca/evenement/coupe-du-monde-fis-de-ski-acrobatique : « Gratuit »"
+    },
+    {
+      "chalet": "kozy",
+      "fr": {
+        "titre": "45e Festival Saint-Côme en glace",
+        "periode": "Du 6 au 21 février 2027",
+        "lieu": "Rue Principale, Saint-Côme"
+      },
+      "en": {
+        "titre": "45th Saint-Côme en glace festival",
+        "periode": "February 6–21, 2027",
+        "lieu": "Rue Principale, Saint-Côme"
+      },
+      "lien": "https://festivalstcomeenglace.com/",
+      "expire": "2027-02-21",
+      "verifie_le": "2026-12-19",
+      "source_citation": "festivalstcomeenglace.com : « du 6 février au 21 février 2027 »"
+    }
+  ]
+}
