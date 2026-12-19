@@ -176,3 +176,5 @@ footer .social svg{width:17px;height:17px}
 .ce-mois-nav button:hover,.ce-mois-nav button:focus-visible{background:rgba(255,255,255,.12)}
 .ce-mois-compteur{font-size:14px;color:#d9dee6;min-width:56px;text-align:center}
 @media (prefers-reduced-motion:reduce){.ce-mois.bandeau .ce-mois-item{transition:none}}
+.liste li .animaux{color:var(--doux);font-size:15px}
+.regles-animaux{margin:.3em 0 0;padding-left:1.1em}.regles-animaux li{margin:.2em 0;border:0;padding:0;display:list-item}
