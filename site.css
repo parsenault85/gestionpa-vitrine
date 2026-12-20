@@ -178,3 +178,10 @@ footer .social svg{width:17px;height:17px}
 @media (prefers-reduced-motion:reduce){.ce-mois.bandeau .ce-mois-item{transition:none}}
 .liste li .animaux{color:var(--doux);font-size:15px}
 .regles-animaux{margin:.3em 0 0;padding-left:1.1em}.regles-animaux li{margin:.2em 0;border:0;padding:0;display:list-item}
+/* Bandeau de consentement (mesure d'audience) */
+#consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:640px;margin:0 auto;background:#fff;color:var(--marine,#0A2245);border-top:3px solid var(--or,#DF9F36);box-shadow:0 8px 30px rgba(0,0,0,.18);padding:16px 18px;display:grid;gap:12px;font-size:15px}
+#consent p{margin:0}
+#consent div{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+#consent button{font:inherit;padding:9px 16px;border:1px solid var(--marine,#0A2245);background:#fff;color:var(--marine,#0A2245);cursor:pointer}
+#consent button.btn{background:var(--marine,#0A2245);color:#fff}
+.lien-consent{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}

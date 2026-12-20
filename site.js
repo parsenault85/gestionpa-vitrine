@@ -127,3 +127,76 @@
   window.addEventListener('load', function () { charger(1); });
   relancer();
 })();
+
+// Mesure d'audience Google Analytics 4 (sans publicité), seulement après consentement (Loi 25).
+// Propriété « Gestion PA – Vitrine », flux web https://gestionpa.ca (mesures améliorées désactivées).
+// Rien n'est chargé avant « Accepter »; publicité toujours refusée.
+(function () {
+  var GA_ID = 'G-EFW0G2B0L6';
+  if (!/^G-[A-Z0-9]+$/.test(GA_ID)) return;
+  var CLE = 'gpa-consentement-mesure';            // valeurs : 'oui' ou 'non'
+  var en = document.documentElement.lang.indexOf('en') === 0;
+  var T = en
+    ? { txt: 'We would like to measure visits to this site (Google Analytics, no advertising). Allow it?', oui: 'Allow', non: 'Decline', plus: 'Privacy policy', choix: 'Cookie preferences' }
+    : { txt: 'Nous aimerions mesurer les visites de ce site (Google Analytics, sans publicité). L’acceptez-vous?', oui: 'Accepter', non: 'Refuser', plus: 'Politique de confidentialité', choix: 'Préférences de témoins' };
+  function lire() { try { return localStorage.getItem(CLE); } catch (e) { return null; } }
+  function ecrire(v) { try { localStorage.setItem(CLE, v); } catch (e) {} }
+
+  var charge = false;
+  function activer() {
+    if (charge) return; charge = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('js', new Date());
+    gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    // Clics vers la réservation Hostex (reservation.gestionpa.ca)
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href*="reservation.gestionpa.ca"]');
+      if (a) gtag('event', 'clic_reservation', { link_url: a.href, transport_type: 'beacon' });
+    }, true);
+  }
+  function retirer() {
+    // Coupe d'abord la mesure (sinon gtag réécrit ses témoins), puis efface les témoins _ga et recharge sans mesure.
+    window['ga-disable-' + GA_ID] = true;
+    if (window.gtag) gtag('consent', 'update', { analytics_storage: 'denied' });
+    document.cookie.split(';').forEach(function (c) {
+      var nom = c.split('=')[0].trim();
+      if (nom.indexOf('_ga') === 0) ['', '.gestionpa.ca', 'gestionpa.ca'].forEach(function (d) {
+        document.cookie = nom + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+      });
+    });
+  }
+
+  function bandeau() {
+    if (document.getElementById('consent')) return;
+    var b = document.createElement('div');
+    b.id = 'consent'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', T.choix);
+    b.innerHTML = '<p>' + T.txt + ' <a href="https://gestionpa.ca/confidentialite">' + T.plus + '</a></p>' +
+      '<div><button type="button" data-v="non">' + T.non + '</button><button type="button" data-v="oui" class="btn">' + T.oui + '</button></div>';
+    b.addEventListener('click', function (ev) {
+      var v = ev.target.getAttribute && ev.target.getAttribute('data-v');
+      if (!v) return;
+      var avant = lire(); ecrire(v); b.remove();
+      if (v === 'oui') activer();
+      else if (avant === 'oui') { retirer(); location.reload(); }
+    });
+    document.body.appendChild(b);
+  }
+
+  // Lien permanent pour changer d'avis, dans le pied de page
+  var bas = document.querySelector('footer .bas');
+  if (bas) {
+    var l = document.createElement('button');
+    l.type = 'button'; l.className = 'lien-consent'; l.textContent = T.choix;
+    l.addEventListener('click', bandeau);
+    bas.appendChild(document.createTextNode(' · ')); bas.appendChild(l);
+  }
+
+  var choix = lire();
+  if (choix === 'oui') activer();
+  else if (choix !== 'non') bandeau();
+})();
