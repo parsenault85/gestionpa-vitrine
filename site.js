@@ -19,6 +19,7 @@
     ['activites.html', 'activities.html'],
     ['faq.html', 'faq.html'],
     ['blogue.html', 'blog.html'],
+    ['blogue-kozy-ou-chevreuil-chalet-hiver-lanaudiere.html', 'blog-kozy-or-chevreuil-winter-cottage-lanaudiere.html'],
     ['nous-joindre.html', 'contact.html'],
     ['citq.html', 'citq.html']
   ];
