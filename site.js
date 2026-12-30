@@ -21,7 +21,8 @@
     ['blogue.html', 'blog.html'],
     ['blogue-kozy-ou-chevreuil-chalet-hiver-lanaudiere.html', 'blog-kozy-or-chevreuil-winter-cottage-lanaudiere.html'],
     ['nous-joindre.html', 'contact.html'],
-    ['citq.html', 'citq.html']
+    ['citq.html', 'citq.html'],
+    ['mission-vision-valeurs.html', 'mission-vision-values.html']
   ];
   let ici = location.pathname.split('/').pop() || 'index.html';
   if (!ici.includes('.')) ici += '.html';
@@ -34,7 +35,7 @@
     conf: 'Privacy', reserver: 'Book', langue: 'Français', code: 'fr',
     intro: 'Two cottages in Lanaudière run by a local host, Superhost on Airbnb.', direct: 'Book direct',
     chalets: 'Our cottages', region: 'Things to do in the area',
-    info: 'Information', faq: 'Frequently asked questions', blogue: 'Blog', citq: 'CITQ registration', politique: 'Privacy policy (in French)',
+    info: 'Information', mission: 'Mission, vision and values', faq: 'Frequently asked questions', blogue: 'Blog', citq: 'CITQ registration', politique: 'Privacy policy (in French)',
     joindre: 'Contact us', toutes: 'All the ways to reach us',
     suivre: 'Follow us', fb: c => `${c} on Facebook`, ig: c => `${c} on Instagram`,
     bas: `© 2026 Les Chalets Gestion PA · CITQ reg. 312100 (Le21 - Kozy) and 300514 (Le4191 - Chevreuil) · Your information is used only to manage your stay: <a href="${CONF}">privacy policy</a> (in French).`
@@ -43,7 +44,7 @@
     conf: 'Confidentialité', reserver: 'Réserver', langue: 'English', code: 'en',
     intro: "Deux chalets de Lanaudière tenus par un hôte d'ici, Superhôte sur Airbnb.", direct: 'Réserver en direct',
     chalets: 'Nos chalets', region: 'À faire dans la région',
-    info: 'Information', faq: 'Questions fréquentes', blogue: 'Blogue', citq: 'Enregistrement CITQ', politique: 'Politique de confidentialité',
+    info: 'Information', mission: 'Mission, vision et valeurs', faq: 'Questions fréquentes', blogue: 'Blogue', citq: 'Enregistrement CITQ', politique: 'Politique de confidentialité',
     joindre: 'Nous joindre', toutes: 'Toutes les façons de nous joindre',
     suivre: 'Suivez-nous', fb: c => `Facebook du ${c}`, ig: c => `Instagram du ${c}`,
     bas: `© 2026 Les Chalets Gestion PA · Enr. CITQ 312100 (Le21 - Kozy) et 300514 (Le4191 - Chevreuil) · Vos renseignements servent seulement à gérer votre séjour : <a href="${CONF}">politique de confidentialité</a>.`
@@ -61,7 +62,7 @@
     <div><h4>Les Chalets Gestion PA</h4><p>${T.intro}</p><a class="btn" href="${RESERVER}">${T.direct}</a>
       <div class="social"><h4>${T.suivre}</h4>${RESEAUX.map(([nom, court, fb, ig]) => `<p><span>${nom}</span><a href="${fb}" aria-label="${T.fb(court)}" title="${T.fb(court)}">${ICONE_FB}</a><a href="${ig}" aria-label="${T.ig(court)}" title="${T.ig(court)}">${ICONE_IG}</a></p>`).join('')}</div></div>
     <div><h4>${T.chalets}</h4><ul><li><a href="https://reservation.gestionpa.ca/listing/123659">Le21 - Kozy, Saint-Côme</a></li><li><a href="https://reservation.gestionpa.ca/listing/123660">Le4191 - Chevreuil, Chertsey</a></li><li><a href="${p[2]}">${T.region}</a></li></ul></div>
-    <div><h4>${T.info}</h4><ul><li><a href="${p[3]}">${T.faq}</a></li><li><a href="${p[4]}">${T.blogue}</a></li><li><a href="${p[6]}">${T.citq}</a></li><li><a href="${CONF}">${T.politique}</a></li><li><a href="${autre}" lang="${T.code}">${T.langue}</a></li></ul></div>
+    <div><h4>${T.info}</h4><ul><li><a href="${b}${en ? 'mission-vision-values.html' : 'mission-vision-valeurs.html'}">${T.mission}</a></li><li><a href="${p[3]}">${T.faq}</a></li><li><a href="${p[4]}">${T.blogue}</a></li><li><a href="${p[6]}">${T.citq}</a></li><li><a href="${CONF}">${T.politique}</a></li><li><a href="${autre}" lang="${T.code}">${T.langue}</a></li></ul></div>
     <div><h4>${T.joindre}</h4><ul><li><a href="tel:+15143168985">514 316-8985</a></li><li><a href="mailto:reservation@gestionpa.ca">reservation@gestionpa.ca</a></li><li><a href="${p[5]}">${T.toutes}</a></li></ul></div>
     <p class="bas">${T.bas}</p>
   </div></footer>`);
